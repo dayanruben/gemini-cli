@@ -22,14 +22,15 @@ const mockTopic = vi.fn().mockReturnValue({
 });
 
 vi.mock('@google-cloud/pubsub', () => ({
-  PubSub: vi.fn().mockImplementation(() => ({
-    // Bind method to mock version
-    topic: mockTopic,
-  })),
+  PubSub: vi.fn().mockImplementation(function () {
+    return { topic: mockTopic };
+  }),
 }));
 
 vi.mock('@google-cloud/firestore', () => ({
-  Firestore: vi.fn().mockImplementation(() => ({})),
+  Firestore: vi.fn().mockImplementation(function () {
+    return {};
+  }),
 }));
 
 const mockCreateIssue = vi.fn();
@@ -37,10 +38,12 @@ const mockGetIssueRef = vi.fn();
 const mockGetDoc = vi.fn();
 
 vi.mock('./db/issuesStore.js', () => ({
-  IssuesStore: vi.fn().mockImplementation(() => ({
-    createIssue: mockCreateIssue,
-    getIssueRef: mockGetIssueRef,
-  })),
+  IssuesStore: vi.fn().mockImplementation(function () {
+    return {
+      createIssue: mockCreateIssue,
+      getIssueRef: mockGetIssueRef,
+    };
+  }),
 }));
 
 const mockVerifyGithubSignature = vi.fn();

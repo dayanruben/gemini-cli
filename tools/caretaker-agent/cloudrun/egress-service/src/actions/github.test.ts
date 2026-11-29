@@ -12,18 +12,20 @@ const mockRemoveLabel = vi.fn();
 const mockCreateForIssueComment = vi.fn();
 
 vi.mock('@octokit/rest', () => ({
-  Octokit: vi.fn().mockImplementation(() => ({
-    rest: {
-      issues: {
-        createComment: mockCreateComment,
-        addLabels: mockAddLabels,
-        removeLabel: mockRemoveLabel,
+  Octokit: vi.fn().mockImplementation(function () {
+    return {
+      rest: {
+        issues: {
+          createComment: mockCreateComment,
+          addLabels: mockAddLabels,
+          removeLabel: mockRemoveLabel,
+        },
+        reactions: {
+          createForIssueComment: mockCreateForIssueComment,
+        },
       },
-      reactions: {
-        createForIssueComment: mockCreateForIssueComment,
-      },
-    },
-  })),
+    };
+  }),
 }));
 
 vi.mock('@octokit/auth-app', () => ({
